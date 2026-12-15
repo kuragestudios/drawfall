@@ -1,0 +1,224 @@
+---
+import Base from '../layouts/Base.astro';
+
+const base = import.meta.env.BASE_URL;
+const itch = 'https://kuragestudios.itch.io/drawfall';
+const play = 'https://play.google.com/store/apps/details?id=com.kuragestudios.drawfall';
+
+const screenshots = [
+  { src: '01-title.jpg', alt: 'Drawfall title screen' },
+  { src: '02-draw.jpg', alt: 'Draw any 4-cell shape' },
+  { src: '03-fever.jpg', alt: 'FEVER mode' },
+  { src: '04-items.jpg', alt: 'Catch capsules and stock items' },
+  { src: '05-events.jpg', alt: 'Dynamic events' },
+  { src: '06-boss.jpg', alt: 'GLITCH boss battle' },
+  { src: '07-spray.jpg', alt: 'Ghost Spray item' },
+  { src: '08-looks.jpg', alt: 'Neon themes and piece styles' },
+];
+
+const features = [
+  { icon: '✏️', title: 'Draw Your Own Pieces', text: 'No random piece droughts. Trace any connected 4-cell shape and fire it up into the wall. Seal a gap with zero holes for a Perfect Fit bonus.' },
+  { icon: '💥', title: 'Explosive Wall Bonuses', text: 'Bomb, Laser, Chain and Color Wipe cells hide in the wall. Shatter them to trigger chain reactions.' },
+  { icon: '💊', title: 'Catch &amp; Stock Items', text: 'Cleared bonus cells drop capsules. Catch them mid-flight and keep up to 3 items: Ghost Spray, Gravity, Blast, Freeze and more.' },
+  { icon: '🔥', title: 'FEVER x3', text: 'Clear within 6 seconds to climb to a x5 combo. Fill the gauge for FEVER, then stack Overdrive and Rush for up to x12.' },
+  { icon: '👾', title: 'Boss: GLITCH', text: 'Every few levels a rogue AI hijacks the grid with telegraphed attacks. Blackouts, quakes, heavy rain and a creeping virus keep you on your toes.' },
+  { icon: '🎛️', title: 'Your Vibe, Your Pace', text: '4 neon themes, 5 piece styles, 3 electronic radio stations, and a Practice Mode to tune level, speed, brush size, items and events.' },
+];
+
+const controls = [
+  { action: 'Draw a piece', mouse: 'Drag across cells', keys: 'Arrows / WASD + Space', pad: 'Stick / D-Pad + A' },
+  { action: 'Cancel shape', mouse: 'Right click', keys: 'Backspace', pad: 'B' },
+  { action: 'Catch capsule', mouse: 'Hover over it', keys: 'Move cursor over it', pad: 'Move stick over it' },
+  { action: 'Use item 1 / 2 / 3', mouse: 'Click slot', keys: '1 2 3 or Z X C', pad: 'X / Y / RB' },
+  { action: 'Pause / Back', mouse: 'Click Pause', keys: 'Esc', pad: 'Start / B' },
+];
+
+const steps = [
+  { title: 'Draw a shape', text: 'Trace any 4 connected cells at the bottom of the 9-wide neon grid. Release and it fires straight up into the wall.' },
+  { title: 'Fill a row to shatter it', text: 'Complete a row and it breaks. Chain clears fast to build your combo and fill the FEVER gauge.' },
+  { title: 'Hold the wall back', text: 'The wall keeps descending. Use items, catch capsules, beat GLITCH. If it reaches you, the run is over.' },
+];
+
+const showcase = [
+  { gif: 'draw.gif', title: 'Paint Your Way Out', text: 'No RNG. No praying for a long bar that never arrives. Trace the exact shape you need, slam it into the wall, and land zero-gap Perfect Fits to keep the momentum rolling.' },
+  { gif: 'items.gif', title: 'Catch The Chaos', text: 'Shatter glowing cells to rain power-up capsules down the arena, then sweep across the screen like an arcade shooter to snag them. Unleash Ghost Spray, Gravity, Freeze and Blast right when the wall closes in.' },
+  { gif: 'fever.gif', title: 'Ignite FEVER Mode', text: 'Chain line clears fast to push your combo into overdrive. Fill the gauge to trigger FEVER and turn the whole wall into a neon rainbow score frenzy.' },
+  { gif: 'boss.gif', title: 'Survive The Grid, And GLITCH', text: 'Just when you find your rhythm, the grid fights back: blackouts, surges, quakes, and GLITCH, a rogue AI boss who hijacks your playfield.' },
+];
+---
+
+<Base title="Drawfall: stop waiting for pieces, draw your own">
+  <section class="hero">
+    <div class="container hero-inner">
+      <div class="hero-copy">
+        <h1 class="sr-only">Drawfall</h1>
+        <img class="hero-logo" src={`${base}images/logo.png`} alt="Drawfall" width="1282" height="321" />
+        <p class="tagline">The classic arcade puzzle, reinvented: stop waiting for pieces, draw your own! Paint any 4-cell shape onto the neon grid and fire it into the falling wall.</p>
+        <div class="hero-actions">
+          <a class="btn btn-pink" href={itch} target="_blank" rel="noopener">♥ Get it on itch.io</a>
+          <a class="btn" href={play} target="_blank" rel="noopener">▶ Get it on Google Play</a>
+        </div>
+        <p class="muted small">Windows, macOS and Android. Mouse, keyboard, gamepad and touch. 9 languages.</p>
+      </div>
+      <div class="hero-shot">
+        <img src={`${base}images/gifs/title.gif`} alt="Drawfall gameplay" width="420" loading="eager" />
+      </div>
+    </div>
+  </section>
+
+  <section id="features" class="section">
+    <div class="container">
+      <h2><span class="accent">▮</span>Features</h2>
+      <div class="grid grid-3">
+        {features.map((f) => (
+          <div class="card">
+            <div class="icon" aria-hidden="true">{f.icon}</div>
+            <h3 set:html={f.title} />
+            <p>{f.text}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section id="trailer" class="section story">
+    <div class="container story-inner">
+      <div>
+        <h2><span class="accent">▮</span>The Wall Is Falling. You Draw The Pieces.</h2>
+        <p>Drag across any 4 connected cells to paint your own piece and fire it straight up into the descending wall. Fill a row to shatter it, chain clears into unstoppable combos, ignite FEVER x3, and survive an escalating gauntlet of events and boss battles.</p>
+        <p class="muted">Built for instant pickup and endless arcade mastery: play one-handed in portrait or go wide on a big screen.</p>
+      </div>
+      <div class="video">
+        <video controls preload="none" playsinline poster={`${base}video/poster.png`}>
+          <source src={`${base}video/drawfall-trailer.mp4`} type="video/mp4" />
+        </video>
+      </div>
+    </div>
+  </section>
+
+  {showcase.map((s, i) => (
+    <section class="section">
+      <div class:list={['container', 'showcase', { flip: i % 2 }]}>
+        <div>
+          <h2><span class="accent">▮</span>{s.title}</h2>
+          <p class="muted">{s.text}</p>
+        </div>
+        <img src={`${base}images/gifs/${s.gif}`} alt={s.title} width="320" loading="lazy" />
+      </div>
+    </section>
+  ))}
+
+  <section id="how-to-play" class="section">
+    <div class="container">
+      <h2><span class="accent">▮</span>How To Play</h2>
+      <ol class="steps">
+        {steps.map((s) => (
+          <li><strong>{s.title}</strong><span class="muted">{s.text}</span></li>
+        ))}
+      </ol>
+      <div class="table-wrap">
+        <table class="controls">
+          <thead><tr><th></th><th>Mouse</th><th>Keyboard</th><th>Gamepad</th></tr></thead>
+          <tbody>
+            {controls.map((c) => (
+              <tr><th>{c.action}</th><td>{c.mouse}</td><td>{c.keys}</td><td>{c.pad}</td></tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p class="muted small">Touch: drag to draw, swipe to catch. All keyboard and gamepad bindings can be changed in Options → Controls.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <h2><span class="accent">▮</span>Screenshots</h2>
+      <div class="shots">
+        {screenshots.map((s) => <img src={`${base}images/shots/${s.src}`} alt={s.alt} loading="lazy" width="270" />)}
+      </div>
+    </div>
+  </section>
+
+  <section id="download" class="section">
+    <div class="container">
+      <h2><span class="accent">▮</span>Get Drawfall</h2>
+      <div class="grid grid-3 download">
+        <div class="card highlight">
+          <h3>Windows &amp; macOS</h3>
+          <p class="price">$2.99 on itch.io</p>
+          <p>The full game. A free demo (Classic up to level 3 and the first boss) is available too.</p>
+          <a class="btn btn-pink" href={itch} target="_blank" rel="noopener">Get it on itch.io</a>
+        </div>
+        <div class="card">
+          <h3>Android</h3>
+          <p class="price">$2.99 on Google Play</p>
+          <p>Portrait on phones, landscape on tablets. Touch and controller support.</p>
+          <a class="btn" href={play} target="_blank" rel="noopener">Get it on Google Play</a>
+        </div>
+        <div class="card">
+          <h3>Accessible &amp; global</h3>
+          <p class="price">Play your way</p>
+          <p>Rebindable controls, Reduce Effects mode, toggleable screen shake. English, Français, 日本語, Deutsch, Español, Português, Русский, 简体中文, 한국어.</p>
+        </div>
+      </div>
+      <div class="whatsnew">
+        <h3>What's New In 1.0</h3>
+        <ul>
+          <li>Trace any 4-cell neon shape and launch it into the falling wall</li>
+          <li>15 items and wall bonuses: Spray, Ghost Spray, Gravity, Blast, Bomb, Laser, Chain, Color Wipe and more</li>
+          <li>9 live events and GLITCH boss battles every few levels</li>
+          <li>Practice mode with custom level, speed, shapes, items and events</li>
+          <li>4 neon visual styles and 3 electronic music stations</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .hero { padding: clamp(3rem, 8vw, 6rem) 0 clamp(2rem, 5vw, 4rem); background: radial-gradient(ellipse at 20% 0%, rgba(255, 79, 216, 0.16), transparent 55%), radial-gradient(ellipse at 90% 100%, rgba(77, 242, 255, 0.14), transparent 55%); }
+  .hero-inner { display: grid; gap: 2.5rem; align-items: center; }
+  @media (min-width: 860px) { .hero-inner { grid-template-columns: 1.2fr 0.8fr; } }
+  .hero-logo { width: min(100%, 560px); height: auto; filter: drop-shadow(0 0 24px rgba(77, 242, 255, 0.35)); }
+  .tagline { font-size: clamp(1.1rem, 2vw, 1.35rem); color: var(--text); max-width: 34em; margin-top: 1.2rem; }
+  .hero-actions { display: flex; flex-wrap: wrap; gap: 0.8rem; margin: 1.4rem 0 0.8rem; }
+  .small { font-size: 0.9rem; }
+  .hero-shot img, .showcase img { width: min(100%, 360px); margin: 0 auto; border-radius: 22px; border: 1px solid var(--line); box-shadow: 0 30px 80px rgba(0, 0, 0, 0.55); }
+
+  .icon { font-size: 1.6rem; margin-bottom: 0.5rem; }
+
+  .story-inner, .showcase { display: grid; gap: 2rem; align-items: center; }
+  @media (min-width: 860px) {
+    .story-inner { grid-template-columns: 1fr 1.1fr; }
+    .showcase { grid-template-columns: 1.2fr 0.8fr; }
+    .showcase.flip > div { order: 2; }
+    .showcase.flip { grid-template-columns: 0.8fr 1.2fr; }
+  }
+  .video { position: relative; aspect-ratio: 16 / 9; border-radius: 16px; overflow: hidden; border: 1px solid var(--line); background: #000; }
+  .video video { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+  .steps { margin: 0 0 2rem; padding: 0; list-style: none; counter-reset: step; display: grid; gap: 0.7rem; }
+  @media (min-width: 860px) { .steps { grid-template-columns: repeat(3, 1fr); } }
+  .steps li { counter-increment: step; display: flex; flex-direction: column; gap: 0.3rem; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 0.9rem 1rem 0.9rem 3.2rem; position: relative; font-size: 0.95rem; }
+  .steps li strong { color: var(--text); }
+  .steps li::before { content: counter(step, decimal-leading-zero); position: absolute; left: 1rem; top: 0.85rem; font-family: var(--mono); color: var(--pink); }
+
+  .table-wrap { width: 100%; overflow-x: auto; margin-bottom: 1rem; }
+  .controls { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
+  .controls th, .controls td { text-align: left; padding: 0.7rem 0.6rem; border-bottom: 1px solid var(--line); vertical-align: middle; }
+  .controls thead th { color: var(--muted); font-weight: 600; font-size: 0.8rem; letter-spacing: 0.06em; text-transform: uppercase; }
+  .controls tbody th { color: var(--text); font-weight: 600; }
+  .controls td { color: var(--muted); }
+
+  .shots { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1rem; }
+  .shots img { width: 100%; border-radius: 16px; border: 1px solid var(--line); }
+
+  .download .card { display: flex; flex-direction: column; gap: 0.6rem; }
+  .download .card .btn { margin-top: auto; align-self: flex-start; }
+  .download .price { color: var(--cyan); font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; font-size: 0.8rem; }
+  .download .highlight { border-color: rgba(255, 79, 216, 0.5); box-shadow: 0 0 40px rgba(255, 79, 216, 0.12); }
+  .download .highlight .price { color: var(--pink); }
+  .whatsnew { margin-top: 2rem; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 1.2rem 1.4rem; }
+  .whatsnew h3 { font-size: 1rem; margin-bottom: 0.5em; }
+  .whatsnew ul { margin: 0; padding-left: 1.2em; color: var(--muted); }
+</style>
