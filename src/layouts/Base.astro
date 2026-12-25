@@ -51,6 +51,19 @@ const og = new URL(`${base}images/og.jpg`, Astro.site);
         operatingSystem: 'Android, Windows, macOS, Web',
         author: { '@type': 'Organization', name: 'Kurage Studios', url: 'https://kuragestudios.github.io/' },
         publisher: { '@type': 'Organization', name: 'Kurage Studios', url: 'https://kuragestudios.github.io/' },
+        sameAs: [
+          'https://kuragestudios.itch.io/drawfall',
+          'https://play.google.com/store/apps/details?id=com.kuragestudios.drawfall',
+          'https://kuragestudios.github.io/press-kit/drawfall/',
+        ],
+        trailer: {
+          '@type': 'VideoObject',
+          name: 'Drawfall — Official Trailer',
+          description,
+          thumbnailUrl: 'https://img.youtube.com/vi/wEXofM_nbjg/hqdefault.jpg',
+          embedUrl: 'https://www.youtube.com/embed/wEXofM_nbjg',
+          contentUrl: 'https://www.youtube.com/watch?v=wEXofM_nbjg',
+        },
         offers: { '@type': 'Offer', price: '2.99', priceCurrency: 'USD', availability: 'https://schema.org/InStock' },
       })} />
     )}

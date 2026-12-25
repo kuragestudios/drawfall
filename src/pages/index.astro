@@ -172,6 +172,35 @@ const showcase = [
       </div>
     </div>
   </section>
+
+  <section id="faq" class="faq">
+    <div class="container">
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq-list">
+        <details open>
+          <summary>How is Drawfall different from classic falling-block puzzle games?</summary>
+          <p>Instead of waiting for random tetrominoes to drop, you draw any connected 4-cell shape directly on the grid and launch it straight up into the descending neon wall.</p>
+        </details>
+        <details>
+          <summary>What platforms and controls does Drawfall support?</summary>
+          <p>Drawfall is available on Android (Google Play) and Windows, macOS, and Web (itch.io) for $2.99 USD, with full touch, mouse, keyboard, and gamepad support in both portrait and landscape.</p>
+        </details>
+        <details>
+          <summary>Does Drawfall have a practice or relaxed mode?</summary>
+          <p>Yes — Practice Mode lets you pick any starting level (1–30), lock speed, switch between 1/3/4/5-cell brush sizes, and toggle individual items and live events.</p>
+        </details>
+      </div>
+    </div>
+    <script type="application/ld+json" set:html={JSON.stringify({
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      mainEntity: [
+        { '@type': 'Question', name: 'How is Drawfall different from classic falling-block puzzle games?', acceptedAnswer: { '@type': 'Answer', text: 'Instead of waiting for random tetrominoes to drop, you draw any connected 4-cell shape directly on the grid and launch it straight up into the descending neon wall.' } },
+        { '@type': 'Question', name: 'What platforms and controls does Drawfall support?', acceptedAnswer: { '@type': 'Answer', text: 'Drawfall is available on Android (Google Play) and Windows, macOS, and Web (itch.io) for $2.99 USD, with full touch, mouse, keyboard, and gamepad support in both portrait and landscape.' } },
+        { '@type': 'Question', name: 'Does Drawfall have a practice or relaxed mode?', acceptedAnswer: { '@type': 'Answer', text: 'Yes — Practice Mode lets you pick any starting level (1–30), lock speed, switch between 1/3/4/5-cell brush sizes, and toggle individual items and live events.' } },
+      ],
+    })} />
+  </section>
 </Base>
 
 <style>
@@ -220,4 +249,8 @@ const showcase = [
   .whatsnew { margin-top: 2rem; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 1.2rem 1.4rem; }
   .whatsnew h3 { font-size: 1rem; margin-bottom: 0.5em; }
   .whatsnew ul { margin: 0; padding-left: 1.2em; color: var(--muted); }
+  .faq-list { display: grid; gap: 0.75rem; }
+  .faq-list details { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 0.9rem 1.1rem; }
+  .faq-list summary { cursor: pointer; font-weight: 600; color: var(--text); }
+  .faq-list p { margin: 0.6rem 0 0; color: var(--muted); font-size: 0.95rem; }
 </style>
